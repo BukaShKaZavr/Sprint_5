@@ -15,9 +15,7 @@ def driver():
     driver.quit()
 
 @pytest.fixture(scope='function')
-def browser_pre_registration():
-    driver = webdriver.Chrome()
-    driver.get(urls.doska_url)
+def browser_pre_registration(driver):
     WebDriverWait(driver, 3).until(
         expected_conditions.element_to_be_clickable(AuthorisationLocators.login_and_registration)).click()
     WebDriverWait(driver, 3).until(
@@ -25,12 +23,9 @@ def browser_pre_registration():
     WebDriverWait(driver, 3).until(
         expected_conditions.visibility_of_element_located(AuthorisationLocators.login_and_registration))
     yield driver
-    driver.quit()
 
 @pytest.fixture(scope='function')
-def browser_full_registration():
-    driver = webdriver.Chrome()
-    driver.get(urls.doska_url)
+def browser_full_registration(driver):
     WebDriverWait(driver, 3).until(
         expected_conditions.element_to_be_clickable(AuthorisationLocators.login_and_registration)).click()
     WebDriverWait(driver, 3).until(
@@ -44,5 +39,4 @@ def browser_full_registration():
     WebDriverWait(driver, 5).until(
         expected_conditions.visibility_of_element_located(AuthorisationLocators.logout_button))
     yield driver
-    driver.quit()
 
