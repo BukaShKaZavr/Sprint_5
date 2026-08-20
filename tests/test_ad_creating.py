@@ -1,4 +1,3 @@
-from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 from locators import UserLocators, AdLocators, AdCreateLocators
@@ -28,7 +27,7 @@ class TestAdCreating:
         random.choice(browser_full_registration.find_elements(*AdCreateLocators.goods_condition)).click()
         browser_full_registration.find_element(*AdCreateLocators.publish).click()
         WebDriverWait(browser_full_registration, 5).until(
-            expected_conditions.visibility_of_element_located((By.XPATH, ".//input[@placeholder='Я хочу купить...']")))
+            expected_conditions.visibility_of_element_located(AdLocators.search_field))
         browser_full_registration.find_element(*UserLocators.profile_icon).click()
         WebDriverWait(browser_full_registration, 5).until(
             expected_conditions.visibility_of_element_located(UserLocators.first_card))

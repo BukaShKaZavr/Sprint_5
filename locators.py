@@ -21,6 +21,7 @@ class AdLocators:
     authorisation_warning = By.XPATH, ".//h1[text()='Чтобы разместить объявление, авторизуйтесь']"
     create_page_title = By.XPATH, ".//h1[text()='Новое объявление']"
     created_card_name = By.XPATH, ".//div[@class='about']/h2"
+    search_field = By.XPATH, ".//input[@placeholder='Я хочу купить...']"
 
 
 class AdCreateLocators:

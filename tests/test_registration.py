@@ -1,7 +1,6 @@
 import pytest
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.common.by import By
 from locators import AuthorisationLocators, UserLocators
 import data
 import urls
@@ -14,7 +13,7 @@ class TestRegistration:
         browser_pre_registration.find_element(*AuthorisationLocators.registration_password).send_keys(data.password)
         browser_pre_registration.find_element(*AuthorisationLocators.registration_confirm).send_keys(data.password)
         browser_pre_registration.find_element(*AuthorisationLocators.registration_create_account).click()
-        WebDriverWait(browser_pre_registration, 3).until(expected_conditions.visibility_of_element_located((By.XPATH, ".//button[@class='circleSmall']")))
+        WebDriverWait(browser_pre_registration, 3).until(expected_conditions.visibility_of_element_located(UserLocators.profile_icon))
         assert (browser_pre_registration.current_url == urls.registration_url
                 and browser_pre_registration.find_element(*UserLocators.username_field).is_displayed()
                 and browser_pre_registration.find_element(*UserLocators.profile_icon).is_displayed())
