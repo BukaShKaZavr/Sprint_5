@@ -10,7 +10,7 @@ from locators import AuthorisationLocators
 @pytest.fixture(scope='function')
 def driver():
     driver = webdriver.Chrome()
-    driver.get(urls.doska_url)
+    driver.get(urls.base_url)
     yield driver
     driver.quit()
 
