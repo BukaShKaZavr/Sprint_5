@@ -4,9 +4,15 @@ ___________
 ### test_registration_success
 Позитивная проверка регистрации нового юзера
 
-### test_registration_invalid_users_failed
-Негативная проверка регистрации юзера. 
-Email не по маске и существующий юзер
+### test_registration_invalid_users_red_border
+Негативная проверка регистрации юзера   
+Email не по маске и существующий юзер  
+Проверка красной рамки вокруг полей формы
+
+### test_registration_invalid_users_error_under_email
+Негативная проверка регистрации юзера   
+Email не по маске и существующий юзер  
+Проверка надписи "ошибка" под полем Email
 
 ## test_login.py
 ### test_login_success
