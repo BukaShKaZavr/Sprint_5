@@ -31,4 +31,5 @@ class TestAdCreating:
         browser_full_registration.find_element(*UserLocators.profile_icon).click()
         WebDriverWait(browser_full_registration, 5).until(
             expected_conditions.visibility_of_element_located(UserLocators.first_card))
-        assert browser_full_registration.find_element(*UserLocators.first_card).is_displayed() and browser_full_registration.find_element(*AdLocators.created_card_name).text == data.random_ad_name
+        assert browser_full_registration.find_element(*UserLocators.first_card).is_displayed()
+        assert browser_full_registration.find_element(*AdLocators.created_card_name).text == data.random_ad_name

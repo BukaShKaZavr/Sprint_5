@@ -17,6 +17,6 @@ class TestLogin:
         browser_full_registration.find_element(*AuthorisationLocators.login_password).send_keys(data.password)
         browser_full_registration.find_element(*AuthorisationLocators.login_button).click()
         WebDriverWait(browser_full_registration, 3).until(expected_conditions.visibility_of_element_located(AuthorisationLocators.logout_button))
-        assert (browser_full_registration.current_url == urls.login_url
-                and browser_full_registration.find_element(*UserLocators.username_field).is_displayed()
-                and browser_full_registration.find_element(*UserLocators.profile_icon).is_displayed())
+        assert browser_full_registration.current_url == urls.login_url
+        assert browser_full_registration.find_element(*UserLocators.username_field).is_displayed()
+        assert browser_full_registration.find_element(*UserLocators.profile_icon).is_displayed()

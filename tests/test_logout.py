@@ -16,6 +16,6 @@ class TestLogout:
         browser_full_registration.find_element(*AuthorisationLocators.login_button).click()
         WebDriverWait(browser_full_registration, 5).until(expected_conditions.visibility_of_element_located(AuthorisationLocators.logout_button)).click()
         WebDriverWait(browser_full_registration, 5).until(expected_conditions.visibility_of_element_located(AuthorisationLocators.login_and_registration))
-        assert (browser_full_registration.find_element(*AuthorisationLocators.login_and_registration).is_displayed()
-                and len(browser_full_registration.find_elements(*UserLocators.username_field)) == 0
-                and len(browser_full_registration.find_elements(*UserLocators.profile_icon)) == 0)
+        assert browser_full_registration.find_element(*AuthorisationLocators.login_and_registration).is_displayed()
+        assert len(browser_full_registration.find_elements(*UserLocators.username_field)) == 0
+        assert len(browser_full_registration.find_elements(*UserLocators.profile_icon)) == 0
